@@ -1,0 +1,4 @@
+[
+  {"id": "T01", "check": "python -m pytest -q /path/to/hidden-tests/test_T01.py", "cwd": "../attempts/T01", "added": "2026-12-01"},
+  {"id": "T02", "check": "python -m pytest -q /path/to/hidden-tests/test_T02.py", "cwd": "../attempts/T02", "added": "2026-12-03"}
+]

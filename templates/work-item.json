@@ -1,0 +1,28 @@
+{
+  "_about": "One work item: the problem, where it came from, its risk, and a few checked examples of what is expected (DS-K15). Invented example from report 7.4.",
+  "id": "WI-0001",
+  "problem": "Users cannot reset passwords because reset links expire before they are used.",
+  "source": "support ticket #1234 (link)",
+  "signal_at": "2026-12-01T09:00:00Z",
+  "value_uncertain": true,
+  "expected_result": {
+    "measure": "share of started resets that complete",
+    "by": "14 days after release",
+    "stop_rule": "stop if completed resets do not rise above 65%",
+    "harm_that_stops_us": "any rise in account takeovers"
+  },
+  "risk": "high",
+  "risk_set_by": "Name of the engineer (a person)",
+  "examples_checked_by": "Name of the person accountable for the result",
+  "reviewer": "Name of an engineer with security knowledge who did not write the change",
+  "items": [
+    {"id": "I1", "kind": "success", "expect": "a fresh link resets the password",
+     "check": "python -m pytest -q tests/test_reset.py::test_fresh_link_resets"},
+    {"id": "I2", "kind": "failure", "expect": "a used link is rejected",
+     "check": "python -m pytest -q tests/test_reset.py::test_used_link_rejected"},
+    {"id": "I3", "kind": "success", "expect": "links stay valid for 60 minutes",
+     "check": "python -m pytest -q tests/test_reset.py::test_link_valid_60_minutes"},
+    {"id": "I4", "kind": "success", "expect": "the reset email reads well with a screen reader",
+     "check": ""}
+  ]
+}

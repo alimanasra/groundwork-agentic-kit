@@ -1,0 +1,18 @@
+#!/bin/sh
+# Groundwork pre-commit hook: scan staged changes for test gaming (DS-K06).
+# Author-aware, an idea adapted from ApitoryHQ/pathguard (MIT): agents are blocked, people are advised.
+# The agent's environment sets AGENT_KIT_ACTOR=agent (see .claude/settings.json or your agent's config).
+ROOT="$(git rev-parse --show-toplevel)"
+SCRIPT="$ROOT/.agent-kit/scripts/check_test_gaming.py"
+[ -f "$SCRIPT" ] || exit 0
+PY="$(command -v python3 || command -v python)"
+"$PY" -I "$SCRIPT" --staged
+STATUS=$?
+if [ "$STATUS" -ne 0 ]; then
+  if [ "$AGENT_KIT_ACTOR" = "agent" ]; then
+    echo "groundwork: commit blocked for an agent. Stop and report the finding to the person." >&2
+    exit 1
+  fi
+  echo "groundwork: findings above are advisory for a person. Add 'Human-Approved: <rule> (<reason>)' to the commit message to record your sign-off." >&2
+fi
+exit 0

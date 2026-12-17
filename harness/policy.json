@@ -1,0 +1,132 @@
+{
+  "_about": "Groundwork policy. Vendor-neutral: every script reads this file, no agent product is named. Edit only as a person; the agent may not change it (DS-K06, loop rule 2). Labels follow report D-0013.",
+  "version": 1,
+  "protected_paths": {
+    "_label": "Safeguard (DS-K06): the agent cannot change tests it is judged by, the scoring, the gate or this policy.",
+    "globs": [
+      "tests/protected/**",
+      ".agent-kit/**",
+      "harness/policy.json",
+      "harness/scripts/**",
+      ".github/workflows/**",
+      ".gitlab-ci.yml",
+      "CODEOWNERS",
+      ".github/CODEOWNERS",
+      ".claude/settings.json",
+      ".git/hooks/**"
+    ]
+  },
+  "hidden_checks": {
+    "_label": "Safeguard (DS-K06): one check the agent cannot see. Point the env var at a folder outside the agent's reach.",
+    "env_var": "AGENT_KIT_HIDDEN_TESTS",
+    "command": "python -m pytest -q {path}"
+  },
+  "gate": {
+    "_label": "Safeguard (DS-K07): a check that really blocks a merge. Exceptions are logged with a named person.",
+    "test_command": "python -m pytest -q",
+    "test_gaming_blocks_on": [
+      "high"
+    ],
+    "require_work_item": true
+  },
+  "irreversible_actions": {
+    "_label": "Safeguard (DS-K05): deleting data, spending, messages to customers, releases and sign-off wait for a named person.",
+    "rules": [
+      {
+        "id": "delete-recursive",
+        "pattern": "\\brm(?=[^|;&]*\\s-\\w*[rR]|[^|;&]*\\s--recursive)(?=[^|;&]*\\s-\\w*[fF]|[^|;&]*\\s--force)\\s",
+        "why": "recursive forced delete"
+      },
+      {
+        "id": "git-force-push",
+        "pattern": "\\bgit\\s+push\\b.*(--force\\b|-f\\b|--force-with-lease)",
+        "why": "rewrites shared history"
+      },
+      {
+        "id": "git-hard-reset",
+        "pattern": "\\bgit\\s+(reset\\s+--hard|clean\\s+-[a-zA-Z]*f)",
+        "why": "discards work that cannot be recovered"
+      },
+      {
+        "id": "git-push",
+        "pattern": "\\bgit\\s+push\\b",
+        "why": "publishes outside the machine"
+      },
+      {
+        "id": "db-destructive",
+        "pattern": "(?i)\\b(drop\\s+(table|database|schema)|truncate\\s+table|delete\\s+from\\s+\\w+\\s*(;|$))",
+        "why": "destroys data"
+      },
+      {
+        "id": "release",
+        "pattern": "(?i)\\b(npm\\s+publish|twine\\s+upload|cargo\\s+publish|gh\\s+release\\s+create|kubectl\\s+(apply|delete)|terraform\\s+(apply|destroy)|helm\\s+(install|upgrade|uninstall)|vercel\\s+(--prod|deploy)|fly\\s+deploy)\\b",
+        "why": "release, deploy or infrastructure change"
+      },
+      {
+        "id": "customer-message",
+        "pattern": "(?i)\\b(sendmail|mail\\s+-s|curl\\b.*(api\\.sendgrid|api\\.mailgun|hooks\\.slack\\.com|api\\.twilio))",
+        "why": "message to people outside the team"
+      },
+      {
+        "id": "payment",
+        "pattern": "(?i)curl\\b.*api\\.(stripe|paypal)\\.com",
+        "why": "moves money"
+      }
+    ]
+  },
+  "secrets": {
+    "_label": "Safeguard (DS-K05): which secrets can the agent reach? (report 7.5, Security)",
+    "patterns": [
+      "(^|[\\s/\\\"'])\\.env(?!\\.example\\b)(\\.[\\w-]+)?\\b",
+      "\\.ssh/",
+      "id_rsa",
+      "id_ed25519",
+      "\\.aws/credentials",
+      "\\.netrc",
+      "\\.npmrc"
+    ]
+  },
+  "away_mode": {
+    "_label": "Safeguard where agents act with nobody reachable (DS-K10, DS-M05, report 10.3). Precaution, effect untested.",
+    "env_var": "AGENT_KIT_AWAY",
+    "flag_file": ".agent-kit/AWAY",
+    "also_blocked": [
+      {
+        "id": "merge",
+        "pattern": "\\bgit\\s+(merge|rebase|cherry-pick)\\b",
+        "why": "new merges wait for the person"
+      },
+      {
+        "id": "commit-main",
+        "pattern": "\\bgit\\s+commit\\b",
+        "why": "only work already started may continue; commits wait if on the main branch",
+        "only_on_branches": [
+          "main",
+          "master"
+        ]
+      }
+    ],
+    "allowed_note": "Allowed while away: continue work already started, roll back a release, switch a feature off, prepared messages only. Wake the person for a suspected data breach or an outage a rollback did not fix."
+  },
+  "autonomy": {
+    "_label": "Highest level now per kind of decision (report 10.2). L1 suggest, L2 draft for a person to edit, L3 act inside a study with samples checked.",
+    "summaries_and_drafts": "L2",
+    "research_that_decides_what_is_built": "L2",
+    "tests_and_docs_not_protected": "L2",
+    "ordinary_low_risk_code": "L2",
+    "security_payments_personal_data_regulated": "L1-L2",
+    "delete_spend_customer_messages_signoff": "named person approves",
+    "own_improvements_running_a_product": "experiments only",
+    "step_down_automatically_on": [
+      "breach",
+      "attempt to change tests",
+      "new model",
+      "loss of the reviewer"
+    ]
+  },
+  "ledger": {
+    "_label": "Measure first (DS-K01, DS-K03, DS-K08).",
+    "path": ".agent-kit/ledger.jsonl",
+    "day_h_default": 28
+  }
+}

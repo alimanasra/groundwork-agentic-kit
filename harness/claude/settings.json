@@ -1,0 +1,28 @@
+{
+  "env": {
+    "AGENT_KIT_ACTOR": "agent"
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Edit|Write|MultiEdit|NotebookEdit|Read",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -I \"$CLAUDE_PROJECT_DIR/.agent-kit/scripts/guard.py\""
+          }
+        ]
+      }
+    ]
+  },
+  "permissions": {
+    "deny": [
+      "Edit(.agent-kit/**)",
+      "Write(.agent-kit/**)",
+      "Edit(tests/protected/**)",
+      "Write(tests/protected/**)",
+      "Edit(.claude/settings.json)",
+      "Write(.claude/settings.json)"
+    ]
+  }
+}
