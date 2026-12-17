@@ -1,0 +1,35 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="style.css">
+<style>
+.wrap{display:grid;grid-template-columns:560px 1fr;gap:40px;align-items:center;margin-top:36px}
+svg.stack{width:560px;height:520px}
+.rows{display:flex;flex-direction:column;gap:0}
+.row{display:grid;grid-template-columns:70px 1fr;gap:18px;padding:30px 0;border-top:1px solid var(--line)}
+.row:last-child{border-bottom:1px solid var(--line)}
+.num{font:700 54px/1 S,Georgia,serif;letter-spacing:-.04em}
+.row h3{font:700 34px/1.1 S,Georgia,serif;letter-spacing:-.03em}
+.row h3 em{font-weight:400}
+.row p{font-size:21px;margin-top:8px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.chip{font:400 16px/1 M,monospace;padding:9px 14px;border-radius:40px;border:1.5px solid var(--ink);background:#fff6e6}
+.policy{margin-top:26px;display:flex;align-items:center;gap:14px}
+</style>
+<body><div class="frame">
+<div class="tag">How it works</div>
+<h2>Three layers. <em>Each holds alone.</em></h2>
+<div class="wrap">
+<svg class="stack" viewBox="0 0 560 520" aria-hidden="true">
+  <defs><pattern id="st" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(-25)"><rect width="8" height="14" fill="#f34a18"/></pattern></defs>
+  <path d="M30 400 280 338 530 400 280 462Z" fill="#f8a91b"/><path d="M30 400 280 462 280 482 30 420Z" fill="#c97f0c"/><path d="M530 400 280 462 280 482 530 420Z" fill="#a8680a"/><text x="280" y="408" text-anchor="middle" font-family="M" font-size="22" fill="#072e5c" letter-spacing="2.5">03 · RECORD</text>
+<path d="M30 260 280 198 530 260 280 322Z" fill="#f34a18"/><path d="M30 260 280 322 280 342 30 280Z" fill="#c2491b"/><path d="M530 260 280 322 280 342 530 280Z" fill="#ad2e11"/><text x="280" y="268" text-anchor="middle" font-family="M" font-size="22" fill="#fff2dc" letter-spacing="2.5">02 · ENFORCE</text>
+<path d="M30 120 280 58 530 120 280 182Z" fill="#063f89"/><path d="M30 120 280 182 280 202 30 140Z" fill="#052f66"/><path d="M530 120 280 182 280 202 530 140Z" fill="#04244f"/><text x="280" y="128" text-anchor="middle" font-family="M" font-size="22" fill="#ffe6c1" letter-spacing="2.5">01 · READ</text>
+</svg>
+<div class="rows">
+  <div class="row"><div class="num">01</div><div><h3>Rules the agent <em>reads</em></h3><p>Ten short rules every agent sees, and eight skills it loads when a step needs them.</p>
+    <div class="chips"><span class="chip">AGENTS.md</span><span class="chip">8 skills</span></div></div></div>
+  <div class="row"><div class="num">02</div><div><h3>Checks it <em>can't skip</em></h3><p>Run before every action and before every merge, whether or not the agent follows the rules.</p>
+    <div class="chips"><span class="chip">guard.py</span><span class="chip">gate.py</span><span class="chip">pre-commit</span><span class="chip">verify_items.py</span></div></div></div>
+  <div class="row"><div class="num">03</div><div><h3>Records that <em>keep score</em></h3><p>Requests (declined ones too), waits, releases, verdicts, costs, and who did what.</p>
+    <div class="chips"><span class="chip">ledger.py</span><span class="chip">retest.py</span></div></div></div>
+  <div class="policy"><span class="pill line">policy.json</span><span style="font-size:21px">One vendor-neutral policy feeds every check.</span></div>
+</div></div>
+</div></body>

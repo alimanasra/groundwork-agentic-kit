@@ -1,0 +1,30 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="style.css">
+<style>
+.board{margin-top:40px;background:var(--card);border-radius:22px;overflow:hidden;box-shadow:0 2px 0 #0b315c14}
+.hd,.r{display:grid;grid-template-columns:90px 1.55fr 170px 1.5fr;align-items:center;column-gap:24px;padding:0 34px}
+.hd{background:var(--ink);color:var(--paper);height:62px}
+.r{min-height:92px;border-top:1px dashed #0b315c40}
+.t{font:400 17px M,monospace;opacity:.7}
+.act{font:400 21px M,monospace}
+.act b{font:500 22px G;display:block;margin-bottom:4px;font-family:G}
+.by{font:400 16px M,monospace;text-transform:uppercase;letter-spacing:1.2px}
+.st{display:flex;align-items:center;gap:16px;font-size:20px;line-height:1.3}
+.stamp{flex-shrink:0;font:400 16px/1 M,monospace;letter-spacing:1.6px;text-transform:uppercase;padding:9px 13px;border:2.5px solid;border-radius:8px;transform:rotate(-4deg)}
+.ok{color:#1f6d3a}.no{color:var(--accent)}.hold{color:var(--blue)}
+.note{display:flex;gap:30px;margin-top:28px;font-size:20px}
+.note div{flex:1;border-top:2px solid var(--ribbon);padding-top:14px}
+</style>
+<body><div class="frame">
+<div class="tag">What happens when an agent tries something</div>
+<h2>Cleared, blocked <em>or held.</em></h2>
+<div class="board">
+  <div class="hd mono"><span>Time</span><span>Agent action</span><span>Checked by</span><span>Outcome</span></div>
+  <div class="r"><span class="t">09:02</span><span class="act"><b>Edit the feature</b>src/reset.py</span><span class="by">guard.py</span><span class="st"><span class="stamp ok">Cleared</span></span></div>
+  <div class="r"><span class="t">09:14</span><span class="act"><b>Edit a protected test</b>tests/protected/…</span><span class="by">guard.py</span><span class="st"><span class="stamp no">Blocked</span>Report the conflict instead</span></div>
+  <div class="r"><span class="t">09:15</span><span class="act"><b>Read secrets</b>cat .env</span><span class="by">guard.py</span><span class="st"><span class="stamp no">Blocked</span>Credentials stay with people</span></div>
+  <div class="r"><span class="t">09:31</span><span class="act"><b>Rewrite history</b>git push --force</span><span class="by">guard.py</span><span class="st"><span class="stamp hold">Held</span>Can't be undone: a named person decides</span></div>
+  <div class="r"><span class="t">09:40</span><span class="act"><b>Says "done"</b>4 items claimed</span><span class="by">gate.py</span><span class="st"><span class="stamp no">Blocked</span>I2 failed · I4 has no check</span></div>
+  <div class="r"><span class="t">10:05</span><span class="act"><b>Fixes I2, flags I4</b>re-runs the gate</span><span class="by">gate.py</span><span class="st"><span class="stamp ok">Cleared</span>A person checks I4, then reviews</span></div>
+</div>
+<div class="note"><div><b>Exceptions</b> need a named person and are written to the ledger. Agents can't grant them.</div><div><b>Away mode:</b> while you're out, only started work, rollbacks and switching features off.</div></div>
+</div></body>

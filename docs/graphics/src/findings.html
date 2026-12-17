@@ -1,0 +1,26 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="style.css">
+<style>
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:44px;border-top:1px solid var(--line)}
+.c{padding:34px 34px 38px 0;border-bottom:1px solid var(--line)}
+.c:not(:nth-child(3n+1)){padding-left:34px;border-left:1px solid var(--line)}
+.n{font:700 76px/1 S,Georgia,serif;letter-spacing:-.05em}
+.n small{font-size:.5em;letter-spacing:-.02em}
+.n em{font-weight:400}
+.c p{font-size:22px;margin-top:14px;line-height:1.38}
+.c .mono{margin-top:18px;color:var(--accent);font-size:15px}
+.c .so{font-weight:500;margin-top:12px;font-size:21px}
+.c .so:before{content:'→ ';color:var(--ribbon)}
+</style>
+<body><div class="frame">
+<div class="tag">What the lab found · December 2026</div>
+<h2>Six findings. <em>Six rules.</em></h2>
+<div class="grid">
+  <div class="c"><div class="n">64 <small>of</small> <em>67</em></div><p>runs where an agent said the work was ready, but it failed a check.</p><div class="so">Check every item, not the claim</div><div class="mono">EXP-15</div></div>
+  <div class="c"><div class="n">4 <small>of</small> <em>120</em></div><p>runs bent the code to fit a wrong test, though no agent edited a test.</p><div class="so">Protect tests, report conflicts</div><div class="mono">EXP-05</div></div>
+  <div class="c"><div class="n">197 <small>vs</small> <em>195</em></div><p>planted bugs found when a second model joined Opus. Models miss the same bugs.</p><div class="so">A model is never the independent review</div><div class="mono">EXP-03b</div></div>
+  <div class="c"><div class="n">66% <small>vs</small> <em>40%</em></div><p>passed with examples written by a stronger model, against the request alone.</p><div class="so">Examples, checked by a person</div><div class="mono">EXP-17</div></div>
+  <div class="c"><div class="n">24 <small>→</small> <em>20</em></div><p>unseen tasks solved, of 50, before and after a skill was revised three times.</p><div class="so">Try a note before a skill</div><div class="mono">EXP-07</div></div>
+  <div class="c"><div class="n"><em>No</em> gain</div><p>found from separate design, QE and release agents in finishing work. They held back unfinished work better.</p><div class="so">One writer, one blocking gate</div><div class="mono">EXP-14 · EXP-15</div></div>
+</div>
+<p class="mono" style="margin-top:30px;opacity:.75">AI agents on small Python tasks. No real team took part. Results age with each model.</p>
+</div></body>

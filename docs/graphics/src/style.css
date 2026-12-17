@@ -1,0 +1,31 @@
+/* README graphics, in the visual style of the Groundwork website (v4).
+   Fonts: Geist (OFL) and Gelasio (OFL, metric-compatible with Georgia). */
+@font-face{font-family:G;src:url(fonts/geist-sans-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:G;src:url(fonts/geist-sans-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:G;src:url(fonts/geist-sans-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:M;src:url(fonts/geist-mono-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:S;src:url(fonts/gelasio.ttf);font-weight:100 900;font-style:normal}
+@font-face{font-family:S;src:url(fonts/gelasio-italic.ttf);font-weight:100 900;font-style:italic}
+
+:root{--ink:#072e5c;--blue:#063f89;--accent:#b73114;--ribbon:#f34a18;--paper:#ffe6c1;--sun:#f8a91b;
+  --line:#092e5c47;--card:#fff2dc}
+*{box-sizing:border-box;margin:0}
+html,body{background:var(--paper);color:var(--ink)}
+body{font:400 24px/1.45 G,Arial,sans-serif;-webkit-font-smoothing:antialiased;width:1600px;overflow:hidden}
+.frame{padding:72px 88px;position:relative}
+h1,h2{font:700 96px/1 S,Georgia,serif;letter-spacing:-.057em}
+h2{font-size:72px}
+em{color:var(--accent);font-style:italic;font-weight:400}
+.tag{display:flex;align-items:center;gap:14px;font:400 17px/1.4 M,monospace;text-transform:uppercase;
+  letter-spacing:1.6px;margin-bottom:26px}
+.tag:before{content:'';width:52px;height:14px;transform:skewX(-25deg);
+  background:repeating-linear-gradient(90deg,var(--ribbon) 0 9px,transparent 9px 15px);flex-shrink:0}
+.mono{font:400 17px/1.4 M,monospace;text-transform:uppercase;letter-spacing:1.4px}
+.lede{font-size:27px;max-width:34em;margin-top:22px}
+.brand{display:flex;align-items:center;gap:12px;font:700 40px/1 G;letter-spacing:-2px}
+.brand img{width:48px}
+.rule{border-top:1px solid var(--line)}
+.pill{display:inline-flex;align-items:center;gap:14px;border-radius:60px;padding:12px 24px;font-weight:500;font-size:22px}
+.pill.blue{background:var(--blue);color:#fff}
+.pill.line{border:1.5px solid var(--ink)}
+.pill.red{background:var(--accent);color:#fff}

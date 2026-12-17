@@ -1,0 +1,43 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="style.css">
+<style>
+.map{position:relative;height:600px;margin-top:10px}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.stop{position:absolute;width:250px;transform:translateX(-50%);text-align:center}
+.dot{width:58px;height:58px;border-radius:50%;margin:0 auto;display:grid;place-items:center;font:500 20px M,monospace;
+  background:var(--paper);border:3px solid var(--ink)}
+.stop.gate .dot{background:var(--accent);border-color:var(--accent);color:#fff}
+.stop.person .dot{background:var(--blue);border-color:var(--blue);color:#fff}
+.stop h4{font:700 28px/1.05 S,Georgia,serif;letter-spacing:-.03em;margin-top:14px}
+.stop .mono{font-size:14px;margin-top:8px;opacity:.85}
+.key{display:flex;gap:34px;align-items:center;margin-top:6px;font-size:20px}
+.key span{display:flex;align-items:center;gap:10px}
+.key i{width:22px;height:22px;border-radius:50%;border:3px solid var(--ink);display:inline-block}
+</style>
+<body><div class="frame">
+<div class="tag">Day to day · From request to result</div>
+<h2>The flight path <em>of one change.</em></h2>
+<div class="map">
+<svg viewBox="0 0 1424 600" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M60 110 C 300 110, 980 110, 1250 110 C 1420 110, 1420 430, 1250 430 C 980 430, 300 430, 170 430"
+        fill="none" stroke="#f34a18" stroke-width="16" stroke-linecap="round" opacity=".95"/>
+  <path d="M60 110 C 300 110, 980 110, 1250 110 C 1420 110, 1420 430, 1250 430 C 980 430, 300 430, 170 430"
+        fill="none" stroke="#ffe6c1" stroke-width="3" stroke-dasharray="2 22" stroke-linecap="round"/>
+  <path d="M150 400 120 430 150 460" fill="none" stroke="#f34a18" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  
+</svg>
+<!-- top row -->
+<div class="stop" style="left:5%;top:81px"><div class="dot">01</div><h4>Signal</h4><div class="mono">ledger · signal</div></div>
+<div class="stop person" style="left:20%;top:81px"><div class="dot">02</div><h4>Accept or <em>decline</em></h4><div class="mono">reason required</div></div>
+<div class="stop person" style="left:38%;top:81px"><div class="dot">03</div><h4>Expected result</h4><div class="mono">shape-work · stop rule</div></div>
+<div class="stop person" style="left:56%;top:81px"><div class="dot">04</div><h4>Shape</h4><div class="mono">3–6 examples, checked</div></div>
+<div class="stop" style="left:74%;top:81px"><div class="dot">05</div><h4>Build</h4><div class="mono">one writer · guard.py</div></div>
+<!-- bottom row, right to left -->
+<div class="stop gate" style="left:84%;top:401px"><div class="dot">06</div><h4>Gate</h4><div class="mono">gate.py · verify-done</div></div>
+<div class="stop person" style="left:66%;top:401px"><div class="dot">07</div><h4>Review <em>by risk</em></h4><div class="mono">risk-review</div></div>
+<div class="stop" style="left:48%;top:401px"><div class="dot">08</div><h4>Release</h4><div class="mono">ledger · released</div></div>
+<div class="stop" style="left:31%;top:401px"><div class="dot">09</div><h4>Watch</h4><div class="mono">roll back any time</div></div>
+<div class="stop person" style="left:12%;top:401px"><div class="dot">10</div><h4>Verdict</h4><div class="mono">keep · change · stop</div></div>
+<div style="position:absolute;left:50%;transform:translateX(-50%);top:238px;font-size:21px;text-align:center"><em style="font-family:S;font-size:26px">Stopping at any step</em> is a result, not a failure.</div>
+</div>
+<div class="key"><span><i></i>Agent may act</span><span><i style="background:var(--blue);border-color:var(--blue)"></i>A person decides</span><span><i style="background:var(--accent);border-color:var(--accent)"></i>Blocking check</span></div>
+</div></body>
