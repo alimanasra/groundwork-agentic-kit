@@ -21,3 +21,5 @@ finish more work), Trystan-SA/product-engineer-skills, gsd-build/gsd-2, builderm
 ## Research behind the rules
 Every rule cites the research report R01, "How should product teams work when agents can deliver software?" (final version
 2026-12-17), by section and record ID (DS-, EXP-, SY-, D-). Codes are explained in its Appendix M.
+The paper drawn from this research, with its data and code, is at https://zenodo.org/records/25330684.
+The visual essay is at https://alimanasra.com/ideas/groundwork-agentic-kit.

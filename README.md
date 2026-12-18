@@ -18,7 +18,15 @@
   <a href="#-limits"><b>Limits</b></a>
 </p>
 
-Groundwork puts research findings about AI coding agents into your development cycle. It has three parts:
+<p align="center">
+  <a href="https://alimanasra.com/ideas/groundwork-agentic-kit"><img alt="Read the visual essay" src="https://img.shields.io/badge/read%20the-visual%20essay%20%E2%86%92-063f89?style=for-the-badge"></a>
+  &nbsp;
+  <a href="https://zenodo.org/records/25330684"><img alt="Full research on Zenodo" src="https://img.shields.io/badge/full%20research-zenodo%20%E2%86%92-b73114?style=for-the-badge"></a>
+</p>
+
+Groundwork puts research findings about AI coding agents into your development cycle. The story behind it is told
+in the [visual essay](https://alimanasra.com/ideas/groundwork-agentic-kit), and the
+[full research](https://zenodo.org/records/25330684) is on Zenodo. It has three parts:
 **rules** your agents read, **checks** they can't skip, and **records** that show what reached your customers.
 
 > [!IMPORTANT]
@@ -203,6 +211,8 @@ work no matter which agent made the change.
 
 ## ▰▰▰▰ More
 
+- [The visual essay](https://alimanasra.com/ideas/groundwork-agentic-kit) tells the story of the research and the kit, with interactive examples.
+- [The full research](https://zenodo.org/records/25330684) on Zenodo is the paper (a preprint, not yet peer reviewed) with its study plans, run records and analysis code.
 - [docs/MAPPING.md](docs/MAPPING.md) maps each research finding to the part of the kit built from it, the evidence behind it, and when to drop it.
 - [evals/PLAN.md](evals/PLAN.md) sets out how to test whether the skills beat a plain note.
 - [CREDITS.md](CREDITS.md) lists the open-source projects whose ideas shaped the kit, with commits and licences. No code was copied.
